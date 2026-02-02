@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Six-Note Lattice</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>Six-Note Voice-Leading Lattice</h1>
+      <p class="sub">
+        Enter a six-note scale, then trace a stepwise three-voice path from [1 2 3] to [4 5 6].
+        Each move changes only one voice by one scale-step (no crossings).
+      </p>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <div class="row">
+          <label>Scale (6 notes)</label>
+
+          <!-- One single field, as requested -->
+          <textarea id="scaleIn" class="out" rows="2"
+            placeholder="e.g. D4 E4 F#4 G4 A4 C5">D4 E4 F#4 G4 A4 C5</textarea>
+
+          <div class="hint">
+            Enter exactly 6 notes separated by spaces or commas. Formats accepted: D4, F#4, Bb3, or MIDI numbers (60).
+          </div>
+
+          <div class="hint" id="status"></div>
+        </div>
+
+        <div class="row buttons">
+          <button id="clearBtn">Clear</button>
+          <button id="playBtn">Play</button>
+          <button id="midiBtn">Download MIDI</button>
+        </div>
+
+        <hr class="rule" style="border:0;border-top:1px solid rgba(255,255,255,0.10);margin:14px 0;" />
+
+        <div class="row">
+          <label>Selected path</label>
+          <pre id="pathOut" class="out">(click nodes to build a path)</pre>
+          <div class="hint">Click a selected node again to remove it (and everything after it).</div>
+        </div>
+      </section>
+
+      <section class="canvasPanel" id="canvasPanel">
+        <div class="canvasHint">
+          Click nodes to build a path. Playback and MIDI use your six-note scale.
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Stepwise lattice · Tom Johnson–inspired
+    </footer>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
